@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Choice Game</title>
+    <style>
+        /* General Styling */
+        body { 
+            background-color: #f4f7f6; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+
+        .game-container { 
+            margin-top: 50px; 
+            padding: 40px; 
+            background: white; 
+            display: inline-block; 
+            border-radius: 25px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+            max-width: 450px;
+            width: 90%;
+        }
+
+        h1 { color: #2c3e50; font-size: 26px; }
+        p { color: #7f8c8d; font-size: 18px; }
+
+        /* Buttons Styling */
+        .buttons-area { margin-top: 20px; }
+        
+        .btn { 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            margin: 10px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-size: 18px; 
+            font-weight: bold; 
+            transition: 0.3s; 
+            width: 85%;
+        }
+
+        .btn-red { background-color: #e74c3c; }
+        .btn-blue { background-color: #3498db; }
+        .btn:hover { transform: scale(1.05); opacity: 0.9; }
+
+        /* Result Area */
+        #result-area { 
+            display: none; 
+            margin-top: 25px; 
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        #result-image { 
+            width: 100%; 
+            border-radius: 15px; 
+            margin-top: 15px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .reset-btn {
+            background-color: #34495e;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Smart Choice Game 🎮</h1>
+        <div id="setup-area">
+            <p>Choose one of the following paths:</p>
+            <div class="buttons-area">
+                <button class="btn btn-red" onclick="showResult('red')">Red Path</button>
+                <button class="btn btn-blue" onclick="showResult('blue')">Blue Path</button>
+            </div>
+        </div>
+
+        <div id="result-area">
+            <h2 id="result-text"></h2>
+            <img id="result-image" src="" alt="Result Image">
+            <br>
+            <button class="btn reset-btn" onclick="resetGame()">Try Another Path</button>
+        </div>
+    </div>
+
+    <script>
+        function showResult(choice) {
+            document.getElementById('setup-area').style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+
+            const text = document.getElementById('result-text');
+            const img = document.getElementById('result-image');
+
+            if (choice === 'red') {
+                text.innerText = "You chose the Red Path! 🔴";
+                // Your direct ImgBB link for the red option
+                img.src = "https://i.ibb.co/WNN0w6jX/8ef72507e110ebb527288bd2282b3cad.jpg"; 
+            } else if (choice === 'blue') {
+                text.innerText = "You chose the Blue Path! 🔵";
+                // Your direct ImgBB link for the blue option
+                img.src = "https://i.ibb.co/jkcY3vbB/c92a3330195ee8b1e4eeb8232b3899da.jpg";
+            }
+        }
+
+        function resetGame() {
+            document.getElementById('setup-area').style.display = 'block';
+            document.getElementById('result-area').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
+
